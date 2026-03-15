@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUSTENSTYLE – Defina Seu Estilo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #ffffff;
+      --gray-light: #f5f5f5;
+      --gray-text: #555;
+      --font: 'Inter', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      color: var(--black);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ==============================
+       SCROLL REVEAL SYSTEM
+    ============================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(.16,1,.3,1), transform 0.8s cubic-bezier(.16,1,.3,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .reveal-left {
+      opacity: 0; transform: translateX(-50px);
+      transition: opacity 0.8s cubic-bezier(.16,1,.3,1), transform 0.8s cubic-bezier(.16,1,.3,1);
+    }
+    .reveal-right {
+      opacity: 0; transform: translateX(50px);
+      transition: opacity 0.8s cubic-bezier(.16,1,.3,1), transform 0.8s cubic-bezier(.16,1,.3,1);
+    }
+    .reveal-left.visible, .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    .delay-1 { transition-delay: 0.10s !important; }
+    .delay-2 { transition-delay: 0.20s !important; }
+    .delay-3 { transition-delay: 0.32s !important; }
+    .delay-4 { transition-delay: 0.44s !important; }
+    .delay-5 { transition-delay: 0.56s !important; }
+
+    /* ========================
+       HEADER / NAV
+    ======================== */
+    header {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(255,255,255,0.90);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+      padding: 0 60px; height: 68px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: box-shadow 0.35s;
+    }
+    header.scrolled { box-shadow: 0 4px 32px rgba(0,0,0,0.08); }
+
+    .nav-logo {
+      font-size: 20px; font-weight: 800; letter-spacing: 1px;
+      text-decoration: none; color: var(--black);
+      transition: opacity 0.2s;
+    }
+    .nav-logo:hover { opacity: 0.65; }
+
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--black);
+      font-size: 14px; font-weight: 500; letter-spacing: 0.3px;
+      position: relative; padding-bottom: 3px;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute;
+      bottom: 0; left: 0; width: 0; height: 1.5px;
+      background: var(--black);
+      transition: width 0.25s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-actions { display: flex; align-items: center; gap: 14px; }
+
+    .nav-icon {
+      background: none; border: none; cursor: pointer;
+      display: flex; align-items: center; padding: 7px;
+      border-radius: 8px; transition: background 0.2s, transform 0.2s;
+    }
+    .nav-icon:hover { background: #f0f0f0; transform: scale(1.08); }
+    .nav-icon svg { width: 20px; height: 20px; }
+
+    .btn-buy-now {
+      background: var(--black); color: var(--white);
+      border: none; padding: 10px 22px;
+      font-size: 14px; font-weight: 600; border-radius: 8px; cursor: pointer;
+      letter-spacing: 0.3px;
+      transition: background 0.25s, transform 0.2s, box-shadow 0.25s;
+    }
+    .btn-buy-now:hover {
+      background: #2a2a2a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+    }
+
+    .hamburger {
+      display: none; background: none; border: none; cursor: pointer;
+      flex-direction: column; gap: 5px; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px; background: var(--black);
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    /* ========================
+       HERO SECTION
+    ======================== */
+    #hero {
+      padding: 70px 60px 60px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; min-height: calc(100vh - 68px); gap: 40px;
+    }
+
+    .hero-left { max-width: 480px; }
+
+    .hero-title {
+      font-size: 72px; font-weight: 900;
+      line-height: 1.05; letter-spacing: -2px; margin-bottom: 22px;
+      opacity: 0;
+      animation: slideUp 0.9s cubic-bezier(.16,1,.3,1) 0.1s forwards;
+    }
+
+    .hero-subtitle {
+      font-size: 15px; color: var(--gray-text);
+      line-height: 1.65; margin-bottom: 38px; max-width: 380px;
+      opacity: 0;
+      animation: slideUp 0.9s cubic-bezier(.16,1,.3,1) 0.28s forwards;
+    }
+
+    .hero-buttons {
+      display: flex; gap: 14px; margin-bottom: 56px;
+      opacity: 0;
+      animation: slideUp 0.9s cubic-bezier(.16,1,.3,1) 0.44s forwards;
+    }
+
+    .btn-primary {
+      background: var(--black); color: var(--white);
+      border: none; padding: 14px 28px;
+      font-size: 14px; font-weight: 600; border-radius: 8px; cursor: pointer;
+      transition: transform 0.22s, box-shadow 0.22s, background 0.22s;
+    }
+    .btn-primary:hover {
+      background: #222;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+    }
+
+    .btn-secondary {
+      background: var(--white); color: var(--black);
+      border: 1.5px solid #ccc; padding: 14px 28px;
+      font-size: 14px; font-weight: 600; border-radius: 8px; cursor: pointer;
+      transition: border-color 0.22s, background 0.22s, transform 0.22s;
+    }
+    .btn-secondary:hover {
+      border-color: var(--black); background: #f5f5f5;
+      transform: translateY(-2px);
+    }
+
+    .hero-badges {
+      display: flex; gap: 36px;
+      opacity: 0;
+      animation: slideUp 0.9s cubic-bezier(.16,1,.3,1) 0.58s forwards;
+    }
+
+    .hero-badge {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 5px; text-align: center;
+      transition: transform 0.22s;
+    }
+    .hero-badge:hover { transform: translateY(-3px); }
+    .hero-badge svg { width: 26px; height: 26px; }
+    .hero-badge span { font-weight: 700; font-size: 11px; color: var(--black); }
+    .hero-badge p { font-size: 11px; color: var(--gray-text); }
+
+    /* Hero Right */
+    .hero-right {
+      position: relative; height: 520px;
+      display: flex; justify-content: center;
+      opacity: 0;
+      animation: fadeIn 1.1s ease 0.35s forwards;
+    }
+
+    .hero-img-wrapper {
+      position: absolute;
+      border-radius: 50px 50px 120px 120px;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.18);
+    }
+    .hero-img-wrapper img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+    .hero-img-wrapper:hover img { transform: scale(1.07); }
+
+    .hero-img-1 {
+      width: 180px; height: 320px; top: 60px; left: 20px; z-index: 1;
+      animation: floatA 5s ease-in-out 1.2s infinite alternate;
+    }
+    .hero-img-2 {
+      width: 200px; height: 360px; top: 20px; left: 150px; z-index: 3;
+      animation: floatB 5.5s ease-in-out 0.5s infinite alternate;
+    }
+    .hero-img-3 {
+      width: 180px; height: 310px; top: 80px; left: 295px; z-index: 2;
+      animation: floatA 6.2s ease-in-out 0s infinite alternate;
+    }
+
+    @keyframes floatA {
+      from { transform: translateY(0px); }
+      to   { transform: translateY(-16px); }
+    }
+    @keyframes floatB {
+      from { transform: translateY(-6px); }
+      to   { transform: translateY(12px); }
+    }
+
+    /* Floating badges */
+    .badge-float {
+      position: absolute;
+      background: var(--white); border-radius: 40px;
+      padding: 10px 20px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.14);
+      display: flex; align-items: center; gap: 8px; z-index: 10;
+    }
+    .badge-top {
+      top: 20px; right: -10px;
+      animation: badgePop 0.7s cubic-bezier(.34,1.56,.64,1) 1.2s both,
+                 floatBadge 4s ease-in-out 2s infinite alternate;
+    }
+    .badge-bottom {
+      bottom: 70px; left: 90px; font-size: 12px;
+      animation: badgePop 0.7s cubic-bezier(.34,1.56,.64,1) 1.5s both,
+                 floatBadge 4.5s ease-in-out 2.5s infinite alternate;
+    }
+    @keyframes badgePop {
+      from { opacity:0; transform: scale(0.6); }
+      to   { opacity:1; transform: scale(1); }
+    }
+    @keyframes floatBadge {
+      from { transform: translateY(0); }
+      to   { transform: translateY(-9px); }
+    }
+
+    .badge-dot {
+      width: 8px; height: 8px; background: #2ecc71;
+      border-radius: 50%; flex-shrink: 0;
+      animation: pulseGreen 2s infinite;
+    }
+    @keyframes pulseGreen {
+      0%   { box-shadow: 0 0 0 0 rgba(46,204,113,.7); }
+      70%  { box-shadow: 0 0 0 8px rgba(46,204,113,0); }
+      100% { box-shadow: 0 0 0 0 rgba(46,204,113,0); }
+    }
+
+    .deco-circle { position: absolute; border-radius: 50%; z-index: 0; }
+    .deco-1 {
+      width: 220px; height: 220px; background: #d4b896;
+      top: 40px; left: 40px;
+      animation: slowSpin 22s linear infinite;
+    }
+    .deco-2 {
+      width: 120px; height: 120px; background: #e8a0a0;
+      bottom: 60px; right: 20px;
+      animation: slowSpin 16s linear infinite reverse;
+    }
+    @keyframes slowSpin {
+      from { transform: rotate(0deg) scale(1); }
+      50%  { transform: rotate(180deg) scale(1.06); }
+      to   { transform: rotate(360deg) scale(1); }
+    }
+
+    @keyframes slideUp {
+      from { opacity:0; transform:translateY(32px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity:0; }
+      to   { opacity:1; }
+    }
+
+    /* ========================
+       FEATURES BAR
+    ======================== */
+    #features {
+      background: var(--gray-light);
+      padding: 52px 60px;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 20px; text-align: center;
+    }
+
+    .feature-item {
+      padding: 22px 18px; border-radius: 14px;
+      transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+    .feature-item:hover {
+      background: #ececec; transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.07);
+    }
+    .feature-item svg {
+      width: 36px; height: 36px; margin-bottom: 14px;
+      transition: transform 0.35s;
+    }
+    .feature-item:hover svg { transform: scale(1.2) rotate(-6deg); }
+    .feature-item h4 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+    .feature-item p  { font-size: 13px; color: var(--gray-text); line-height: 1.55; }
+
+    /* ========================
+       CATEGORIES
+    ======================== */
+    #categories { padding: 80px 60px 60px; text-align: center; }
+    #categories h2 { font-size: 48px; font-weight: 800; margin-bottom: 12px; }
+    .section-sub { font-size: 14px; color: var(--gray-text); margin-bottom: 48px; }
+
+    .categories-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+    }
+
+    .category-card {
+      border-radius: 14px; overflow: hidden;
+      height: 360px; position: relative; cursor: pointer;
+    }
+    .category-card img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.65s cubic-bezier(.25,.46,.45,.94);
+    }
+    .category-card:hover img { transform: scale(1.09); }
+
+    .category-card::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.38) 0%, transparent 55%);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .category-card:hover::after { opacity: 1; }
+
+    .cat-label {
+      position: absolute; bottom: 16px; left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255,255,255,0.88);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      padding: 8px 24px; border-radius: 30px;
+      font-size: 12px; font-weight: 800; letter-spacing: 0.8px;
+      white-space: nowrap; z-index: 2;
+      transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+    .category-card:hover .cat-label {
+      background: var(--white);
+      transform: translateX(-50%) translateY(-5px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.14);
+    }
+
+    /* ========================
+       PROMO / COUNTDOWN
+    ======================== */
+    #promo {
+      background: var(--gray-light);
+      padding: 70px 60px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 60px;
+    }
+
+    .promo-left h2 {
+      font-size: 48px; font-weight: 900;
+      line-height: 1.1; margin-bottom: 18px;
+    }
+    .promo-left > p {
+      font-size: 14px; color: var(--gray-text);
+      margin-bottom: 28px; max-width: 380px; line-height: 1.6;
+    }
+
+    .countdown { display: flex; gap: 12px; margin-bottom: 20px; }
+
+    .count-box {
+      background: var(--white); border-radius: 10px;
+      padding: 16px 20px; text-align: center; min-width: 76px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      transition: transform 0.22s, box-shadow 0.22s;
+    }
+    .count-box:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+    }
+    .count-box .num {
+      font-size: 30px; font-weight: 800; display: block;
+    }
+    .count-box .num.flip {
+      animation: numFlip 0.32s ease;
+    }
+    @keyframes numFlip {
+      0%   { transform: translateY(-10px); opacity: 0; }
+      100% { transform: translateY(0);     opacity: 1; }
+    }
+    .count-box .lbl { font-size: 11px; color: var(--gray-text); font-weight: 500; }
+
+    .promo-note { font-size: 12px; color: #e74c3c; margin-bottom: 28px; line-height: 1.5; }
+
+    .btn-view-collection {
+      background: var(--black); color: var(--white);
+      border: none; padding: 15px 32px;
+      font-size: 13px; font-weight: 700; letter-spacing: 1.5px;
+      border-radius: 8px; cursor: pointer;
+      transition: background 0.25s, transform 0.22s, box-shadow 0.25s;
+    }
+    .btn-view-collection:hover {
+      background: #2a2a2a;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+    }
+
+    .promo-right { display: flex; justify-content: center; }
+    .promo-right img {
+      max-height: 460px; border-radius: 20px; object-fit: cover;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.14);
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+    }
+    .promo-right:hover img {
+      transform: scale(1.03) translateY(-8px);
+      box-shadow: 0 34px 80px rgba(0,0,0,0.2);
+    }
+
+    /* ========================
+       MARQUEE
+    ======================== */
+    .marquee-dark {
+      background: var(--black); color: var(--white);
+      padding: 16px 0; overflow: hidden; white-space: nowrap;
+    }
+    .marquee-light {
+      background: var(--black); color: var(--white);
+      padding: 16px 0; overflow: hidden; white-space: nowrap;
+    }
+    .marquee-track {
+      display: inline-flex;
+      animation: marquee 22s linear infinite;
+    }
+    .marquee-item {
+      display: inline-flex; align-items: center;
+      gap: 14px; font-size: 15px; font-weight: 600;
+      letter-spacing: 0.5px; padding: 0 32px;
+    }
+    .marquee-item img {
+      width: 30px; height: 30px; border-radius: 50%;
+      object-fit: cover; filter: grayscale(50%) brightness(1.2);
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ========================
+       SEASONAL COLLECTION
+    ======================== */
+    #seasonal { padding: 80px 60px 0; text-align: center; }
+    #seasonal h2 { font-size: 42px; font-weight: 800; margin-bottom: 12px; }
+
+    .seasonal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .seasonal-card {
+      position: relative; height: 480px;
+      border-radius: 16px; overflow: hidden; cursor: pointer;
+    }
+    .seasonal-card img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.7s cubic-bezier(.25,.46,.45,.94);
+    }
+    .seasonal-card:hover img { transform: scale(1.07); }
+    .seasonal-card::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.42) 0%, transparent 60%);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .seasonal-card:hover::after { opacity: 1; }
+
+    .season-label {
+      position: absolute; bottom: 24px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--white); padding: 11px 30px;
+      border-radius: 40px; font-size: 13px; font-weight: 800;
+      letter-spacing: 2.5px; white-space: nowrap; z-index: 2;
+      transition: transform 0.35s, box-shadow 0.35s;
+    }
+    .seasonal-card:hover .season-label {
+      transform: translateX(-50%) translateY(-7px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.16);
+    }
+
+    /* ========================
+       REVIEWS
+    ======================== */
+    #reviews { padding: 80px 60px 60px; }
+
+    .reviews-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-start; margin-bottom: 44px;
+    }
+    .reviews-header-left h2 {
+      font-size: 36px; font-weight: 800;
+      margin-bottom: 12px; max-width: 360px; line-height: 1.2;
+    }
+    .reviews-header-left p {
+      font-size: 14px; color: var(--gray-text);
+      max-width: 420px; line-height: 1.65;
+    }
+
+    .btn-see-all {
+      background: var(--white); border: 1.5px solid #ccc;
+      padding: 10px 20px; font-size: 13px; font-weight: 600;
+      border-radius: 8px; cursor: pointer;
+      display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+      transition: border-color 0.22s, background 0.22s, transform 0.22s;
+    }
+    .btn-see-all:hover {
+      border-color: var(--black); background: #f5f5f5;
+      transform: translateY(-1px);
+    }
+
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    }
+
+    .review-card {
+      border: 1.5px solid #e8e8e8; border-radius: 14px; padding: 28px;
+      transition: border-color 0.3s, transform 0.35s, box-shadow 0.35s;
+    }
+    .review-card:hover {
+      border-color: #c8c8c8;
+      transform: translateY(-7px);
+      box-shadow: 0 18px 44px rgba(0,0,0,0.09);
+    }
+
+    .stars { display: flex; gap: 3px; margin-bottom: 14px; }
+    .stars span { color: #f39c12; font-size: 17px; }
+
+    .review-card p {
+      font-size: 14px; color: #333;
+      line-height: 1.7; margin-bottom: 20px;
+    }
+
+    .reviewer { display: flex; align-items: center; gap: 12px; }
+    .reviewer-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      overflow: hidden; border: 2px solid #eee;
+    }
+    .reviewer-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .reviewer-name { font-size: 13px; font-weight: 700; }
+    .reviewer-tag { font-size: 12px; color: var(--gray-text); }
+
+    /* ========================
+       FOOTER
+    ======================== */
+    footer {
+      background: #111;
+      color: var(--white);
+      padding: 70px 60px 30px;
+    }
+
+    .footer-top {
+      display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr;
+      gap: 40px; margin-bottom: 50px;
+    }
+
+    .footer-brand .footer-logo {
+      font-size: 18px; font-weight: 800; letter-spacing: 1px; margin-bottom: 12px;
+    }
+    .footer-brand .tagline {
+      font-size: 14px; font-weight: 600; margin-bottom: 14px; color: #ddd;
+    }
+    .footer-brand > p {
+      font-size: 13px; color: #999;
+      line-height: 1.7; margin-bottom: 24px; max-width: 240px;
+    }
+
+    .footer-email-form {
+      display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px;
+    }
+    .footer-email-form input {
+      background: #1e1e1e; border: 1px solid #2e2e2e;
+      border-radius: 8px; padding: 12px 16px;
+      font-size: 13px; color: #ccc; font-family: var(--font); outline: none;
+      transition: border-color 0.22s;
+    }
+    .footer-email-form input:focus { border-color: #555; }
+    .footer-email-form input::placeholder { color: #666; }
+
+    .btn-join {
+      background: var(--white); color: var(--black);
+      border: none; padding: 12px 26px;
+      font-size: 13px; font-weight: 700;
+      border-radius: 8px; cursor: pointer; align-self: flex-start;
+      transition: background 0.22s, transform 0.22s;
+    }
+    .btn-join:hover { background: #e8e8e8; transform: translateY(-2px); }
+
+    .footer-socials { display: flex; gap: 10px; align-items: center; }
+    .footer-socials a {
+      color: #888; text-decoration: none; display: flex;
+      padding: 9px; border-radius: 9px; border: 1px solid #252525;
+      transition: color 0.22s, border-color 0.22s, background 0.22s, transform 0.22s;
+    }
+    .footer-socials a:hover {
+      color: var(--white); border-color: #555;
+      background: #252525; transform: translateY(-2px);
+    }
+    .footer-socials svg { width: 18px; height: 18px; }
+
+    .footer-col h4 {
+      font-size: 15px; font-weight: 700; margin-bottom: 22px; color: var(--white);
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 13px; }
+    .footer-col ul li a {
+      text-decoration: none; color: #888; font-size: 14px;
+      transition: color 0.22s, padding-left 0.22s;
+    }
+    .footer-col ul li a:hover { color: var(--white); padding-left: 5px; }
+
+    .footer-contact p { color: #888; font-size: 14px; line-height: 2; }
+
+    .footer-bottom {
+      border-top: 1px solid #1e1e1e; padding-top: 24px;
+      text-align: center; font-size: 13px; color: #555;
+    }
+
+
+
+    /* ========================
+       RESPONSIVE
+    ======================== */
+    @media (max-width: 900px) {
+      header { padding: 0 24px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      #hero { grid-template-columns: 1fr; padding: 40px 24px; min-height: auto; }
+      .hero-right { display: none; }
+      .hero-title { font-size: 46px; }
+      #features { grid-template-columns: repeat(2, 1fr); padding: 40px 24px; }
+      #categories { padding: 50px 24px; }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+      #promo { grid-template-columns: 1fr; padding: 50px 24px; }
+      .promo-right { display: none; }
+      #seasonal { padding: 50px 24px 0; }
+      .seasonal-grid { grid-template-columns: 1fr; }
+      #reviews { padding: 50px 24px; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      footer { padding: 50px 24px 24px; }
+      .cursor-ring { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ======================== HEADER ======================== -->
+<header id="mainHeader">
+  <a href="#" class="nav-logo">SUSTENSTYLE</a>
+
+  <nav>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#">INÍCIO</a></li>
+      <li><a href="#">PREÇOS</a></li>
+      <li><a href="#">LOJAS</a></li>
+      <li><a href="#">ROUPAS PERSONALIZADAS</a></li>
+      <li><a href="#">CONTATO</a></li>
+    </ul>
+  </nav>
+
+  <div class="nav-actions">
+    <button class="nav-icon" aria-label="Search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+    </button>
+    <button class="nav-icon" aria-label="Wishlist">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+      </svg>
+    </button>
+    <button class="nav-icon" aria-label="Cart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+      </svg>
+    </button>
+    <button class="btn-buy-now">Comprar Agora</button>
+    <button class="hamburger" id="menuToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ======================== SECTION HERO ======================== -->
+<section id="hero">
+  <div class="hero-left">
+    <h1 class="hero-title">Defina Seu<br>Estilo</h1>
+    <p class="hero-subtitle">Streetwear Autêntico Inspirado na Cultura Real – Criado Para Conforto, Movimento e Confiança do Dia a Dia.</p>
+
+    <div class="hero-buttons">
+      <button class="btn-primary">Ver Novidades</button>
+      <button class="btn-secondary">Ver Todos os Estilos</button>
+    </div>
+
+    <div class="hero-badges">
+      <div class="hero-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/>
+          <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4-4.64 4.36A9 9 0 0 1 3.51 15"/>
+        </svg>
+        <span>Trocas Fáceis</span><p>Sem Complicação</p>
+      </div>
+      <div class="hero-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3z"/>
+          <path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
+        </svg>
+        <span>100% Algodão</span><p>Alta Qualidade</p>
+      </div>
+      <div class="hero-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+          <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+        </svg>
+        <span>Frete</span><p>Grátis</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right" id="heroRight">
+    <div class="deco-circle deco-1"></div>
+    <div class="deco-circle deco-2"></div>
+
+    <div class="badge-float badge-top">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+      100%&nbsp; Satisfação Garantida
+    </div>
+    <div class="badge-float badge-bottom">
+      <span class="badge-dot"></span>
+      ✦&nbsp; Designs Edição Limitada
+    </div>
+
+    <!-- Fashion streetwear photos from Unsplash -->
+    <div class="hero-img-wrapper hero-img-1">
+      <img
+        src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=500&q=90&fit=crop&crop=faces,top"
+        alt="Street fashion model 1"
+      />
+    </div>
+    <div class="hero-img-wrapper hero-img-2">
+      <img
+        src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=500&q=90&fit=crop&crop=faces,top"
+        alt="Street fashion model 2"
+      />
+    </div>
+    <div class="hero-img-wrapper hero-img-3">
+      <img
+        src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=500&q=90&fit=crop&crop=faces,top"
+        alt="Street fashion model 3"
+      />
+    </div>
+  </div>
+</section>
+
+<!-- ======================== SECTION FEATURES ======================== -->
+<section id="features">
+  <div class="feature-item reveal delay-1">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+    </svg>
+    <h4>Pagamento Seguro</h4>
+    <p>Compre com tranquilidade — seus pagamentos estão totalmente protegidos.</p>
+  </div>
+  <div class="feature-item reveal delay-2">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+      <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+    </svg>
+    <h4>Entrega Rápida</h4>
+    <p>Receba seus produtos com agilidade e pontualidade.</p>
+  </div>
+  <div class="feature-item reveal delay-3">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+      <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/>
+      <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+    </svg>
+    <h4>Suporte 24/7</h4>
+    <p>Tem dúvidas? Nossa equipe está disponível a qualquer hora.</p>
+  </div>
+  <div class="feature-item reveal delay-4">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <polyline points="1 4 1 10 7 10"/><polyline points="23 20 23 14 17 14"/>
+      <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4-4.64 4.36A9 9 0 0 1 3.51 15"/>
+    </svg>
+    <h4>Devoluções Fáceis</h4>
+    <p>Não gostou? Devolvemos sem burocracia, rápido e fácil.</p>
+  </div>
+</section>
+
+<!-- ======================== SECTION CATEGORIES ======================== -->
+<section id="categories">
+  <h2 class="reveal">Categorias</h2>
+  <p class="section-sub reveal delay-1">De Básicos do Dia a Dia a Peças de Destaque — Encontre o Seu Look.</p>
+
+  <div class="categories-grid">
+    <div class="category-card reveal delay-1">
+      <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=700&q=85&fit=crop" alt="Women" loading="lazy"/>
+      <span class="cat-label">FEMININO</span>
+    </div>
+    <div class="category-card reveal delay-2">
+      <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=700&q=85&fit=crop" alt="Men" loading="lazy"/>
+      <span class="cat-label">MASCULINO</span>
+    </div>
+    <div class="category-card reveal delay-3">
+      <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=700&q=85&fit=crop" alt="Couples" loading="lazy"/>
+      <span class="cat-label">CASAIS</span>
+    </div>
+    <div class="category-card reveal delay-4">
+      <img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=700&q=85&fit=crop" alt="Teen" loading="lazy"/>
+      <span class="cat-label">JOVENS</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== SECTION PROMO / COUNTDOWN ======================== -->
+<section id="promo">
+  <div class="promo-left reveal-left">
+    <h2>Corra! Oferta Incrível<br>Expira em Breve</h2>
+    <p>O Tempo Está Acabando Nessa Oferta Incrível. Garanta Já Seu Benefício Premium.</p>
+
+    <div class="countdown">
+      <div class="count-box"><span class="num" id="days">000</span><span class="lbl">Dias</span></div>
+      <div class="count-box"><span class="num" id="hrs">00</span><span class="lbl">Hrs</span></div>
+      <div class="count-box"><span class="num" id="mins">00</span><span class="lbl">Min</span></div>
+      <div class="count-box"><span class="num" id="secs">00</span><span class="lbl">Seg</span></div>
+    </div>
+
+    <p class="promo-note">Oferta por Tempo Limitado – Válida até Dezembro de 2025. CORRA!</p>
+    <button class="btn-view-collection">VER COLEÇÃO</button>
+  </div>
+
+  <div class="promo-right reveal-right">
+    <img
+      src="https://images.unsplash.com/photo-1617137968427-85924c800a22?w=800&q=85&fit=crop&crop=top"
+      alt="Promo Fashion Model"
+      loading="lazy"
+    />
+  </div>
+</section>
+
+<!-- ======================== MARQUEE 1 (dark) ======================== -->
+<div class="marquee-dark">
+  <div class="marquee-track">
+    <span class="marquee-item"><img src="https://i.pravatar.cc/60?img=3"  alt=""/>Feito Para o Homem Moderno</span>
+    <span class="marquee-item"><img src="https://i.pravatar.cc/60?img=7"  alt=""/>Feito Para o Homem Moderno</span>
+    <span class="marquee-item"><img src="https://i.pravatar.cc/60?img=12" alt=""/>Feito Para o Homem Moderno</span>
+    <span class="marquee-item"><img src="https://i.pravatar.cc/60?img=15" alt=""/>Feito Para o Homem Moderno</span>
+    <span class="marquee-item"><img src="https://i.pravatar.cc/60?img=18" alt=""/>Feito Para o Homem Moderno</span>
+    <span class="marquee-item"><img src="https://i.pravatar.cc/60?img=22" alt=""/>Feito Para o Homem Moderno</span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item"><img src="https://i.pravatar.cc/60?img=3"  alt=""/>Feito Para o Homem Moderno</span>
+    <span class="marquee-item"><img src="https://i.pravatar.cc/60?img=7"  alt=""/>Feito Para o Homem Moderno</span>
+    <span class="marquee-item"><img src="https://i.pravatar.cc/60?img=12" alt=""/>Feito Para o Homem Moderno</span>
+    <span class="marquee-item"><img src="https://i.pravatar.cc/60?img=15" alt=""/>Feito Para o Homem Moderno</span>
+    <span class="marquee-item"><img src="https://i.pravatar.cc/60?img=18" alt=""/>Feito Para o Homem Moderno</span>
+    <span class="marquee-item"><img src="https://i.pravatar.cc/60?img=22" alt=""/>Feito Para o Homem Moderno</span>
+  </div>
+</div>
+
+<!-- ======================== SECTION SEASONAL COLLECTION ======================== -->
+<section id="seasonal">
+  <h2 class="reveal">Coleção Sazonal</h2>
+  <p class="section-sub reveal delay-1">A Cada Estação Uma Nova Coleção — Designs Ousados, Caimento Perfeito e Peças Feitas Para as Ruas</p>
+
+  <div class="seasonal-grid">
+    <div class="seasonal-card reveal-left">
+      <img
+        src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1100&q=85&fit=crop"
+        alt="Cooperate Collection" loading="lazy"
+      />
+      <span class="season-label">CORPORATIVO</span>
+    </div>
+    <div class="seasonal-card reveal-right">
+      <img
+        src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=1100&q=85&fit=crop"
+        alt="Street Wear Collection" loading="lazy"
+      />
+      <span class="season-label">STREET WEAR</span>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== MARQUEE 2 ======================== -->
+<div class="marquee-light">
+  <div class="marquee-track" style="animation-direction:reverse; animation-duration:14s;">
+    <span class="marquee-item">✦ &nbsp; VISTA MELHOR, SINTA-SE CONFORTÁVEL, ROUPAS ATIVAS &nbsp;</span>
+    <span class="marquee-item">✦ &nbsp; VISTA MELHOR, SINTA-SE CONFORTÁVEL, ROUPAS ATIVAS &nbsp;</span>
+    <span class="marquee-item">✦ &nbsp; VISTA MELHOR, SINTA-SE CONFORTÁVEL, ROUPAS ATIVAS &nbsp;</span>
+    <span class="marquee-item">✦ &nbsp; VISTA MELHOR, SINTA-SE CONFORTÁVEL, ROUPAS ATIVAS &nbsp;</span>
+    <span class="marquee-item">✦ &nbsp; VISTA MELHOR, SINTA-SE CONFORTÁVEL, ROUPAS ATIVAS &nbsp;</span>
+    <span class="marquee-item">✦ &nbsp; VISTA MELHOR, SINTA-SE CONFORTÁVEL, ROUPAS ATIVAS &nbsp;</span>
+    <span class="marquee-item">✦ &nbsp; VISTA MELHOR, SINTA-SE CONFORTÁVEL, ROUPAS ATIVAS &nbsp;</span>
+    <span class="marquee-item">✦ &nbsp; VISTA MELHOR, SINTA-SE CONFORTÁVEL, ROUPAS ATIVAS &nbsp;</span>
+  </div>
+</div>
+
+<!-- ======================== SECTION REVIEWS ======================== -->
+<section id="reviews">
+  <div class="reviews-header reveal">
+    <div class="reviews-header-left">
+      <h2>A Moda Que Fala<br>Por Si Só</h2>
+      <p>Descubra uma Moda Que Vai Além das Tendências — Peças Criadas Para Expressar Sua Personalidade, Elevar Seu Estilo Diário e Fazer Você Se Destacar Onde For</p>
+    </div>
+    <button class="btn-see-all">Ver Todos &nbsp;↗</button>
+  </div>
+
+  <div class="reviews-grid">
+    <div class="review-card reveal delay-1">
+      <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p>Simplesmente Amei as Roupas! Os Designs São Frescos, o Caimento é Perfeito e Cada Peça Parece Ter Sido Feita Sob Medida Para Meu Estilo. Recomendo Demais!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar"><img src="https://i.pravatar.cc/80?img=11" alt="Jordan" /></div>
+        <div>
+          <div class="reviewer-name">Jordan K.</div>
+          <div class="reviewer-tag">Comprador Verificado</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal delay-2">
+      <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p>Sem Dúvida Uma das Melhores Marcas Que Já Comprei! A Qualidade é Incrível, a Entrega Foi Super Rápida e Recebo Elogios Toda Vez Que Uso. Vale Muito a Pena!</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar"><img src="https://i.pravatar.cc/80?img=25" alt="Mia" /></div>
+        <div>
+          <div class="reviewer-name">Mia S.</div>
+          <div class="reviewer-tag">Compradora Verificada</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal delay-3">
+      <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p>Estou Obcecado! Das Cores aos Estampados e ao Visual Geral — Essa Marca Sabe Exatamente o Que Está Fazendo. Meu Guarda-roupa Nunca Mais Será o Mesmo.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar"><img src="https://i.pravatar.cc/80?img=33" alt="Elijah" /></div>
+        <div>
+          <div class="reviewer-name">Elijah T.</div>
+          <div class="reviewer-tag">Comprador Verificado</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================== FOOTER ======================== -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">SUSTENSTYLE</div>
+      <div class="tagline">Fique Conectado. Fique Estiloso.</div>
+      <p>Entre Para Nossa Comunidade e Nunca Perca os Últimos Lançamentos, Ofertas Exclusivas e Inspirações de Streetwear. Siga-nos nas Redes Sociais.</p>
+      <div class="footer-email-form">
+        <input type="email" placeholder="Seu E-mail" />
+        <button class="btn-join">Entrar Agora</button>
+      </div>
+      <div class="footer-socials">
+        <a href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          </svg>
+        </a>
+        <a href="#" aria-label="X">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Informações</h4>
+      <ul>
+        <li><a href="#">Sobre Nós</a></li>
+        <li><a href="#">Localização</a></li>
+        <li><a href="#">Investidores</a></li>
+        <li><a href="#">Lojas</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Central de Ajuda</h4>
+      <ul>
+        <li><a href="#">Perguntas Frequentes</a></li>
+        <li><a href="#">Termos e Condições</a></li>
+        <li><a href="#">Política de Privacidade</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col footer-contact">
+      <h4>Fale Conosco</h4>
+      <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1e5d6b6d6a71737b6c7d7f6c7b5e79737f7772307d7173">[email&#160;protected]</a></p>
+      <p>+2347047157650</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 SuaMarca. Todos os Direitos Reservados. Feito Com Estilo e Paixão.
+  </div>
+</footer>
+
+<!-- ======================== JAVASCRIPT ======================== -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  /* ---- Header shadow on scroll ---- */
+  window.addEventListener('scroll', () => {
+    document.getElementById('mainHeader').classList.toggle('scrolled', window.scrollY > 8);
+  }, { passive: true });
+
+  /* ---- Mobile menu toggle ---- */
+  const menuBtn  = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  let menuOpen   = false;
+
+  menuBtn.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    if (menuOpen) {
+      Object.assign(navLinks.style, {
+        display: 'flex', flexDirection: 'column',
+        position: 'absolute', top: '68px', left: '0', right: '0',
+        background: '#fff', padding: '20px 28px',
+        borderBottom: '1px solid #e5e5e5', zIndex: '99', gap: '18px',
+        boxShadow: '0 12px 32px rgba(0,0,0,0.08)'
+      });
+    } else {
+      navLinks.style.display = 'none';
+    }
+  });
+
+  /* ---- Scroll reveal via IntersectionObserver ---- */
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.13 });
+
+  revealEls.forEach(el => io.observe(el));
+
+  /* ---- Countdown timer ---- */
+  const target  = new Date('2025-12-31T23:59:59');
+  let prevSecs  = -1;
+
+  function pad(n, len = 2) { return String(n).padStart(len, '0'); }
+
+  function triggerFlip(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('flip');
+    void el.offsetWidth;
+    el.classList.add('flip');
+  }
+
+  function tick() {
+    const now  = new Date();
+    const diff = Math.max(0, target - now);
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+
+    if (s !== prevSecs) {
+      document.getElementById('days').textContent = pad(d, 3);
+      document.getElementById('hrs').textContent  = pad(h);
+      document.getElementById('mins').textContent = pad(m);
+      document.getElementById('secs').textContent = pad(s);
+      triggerFlip('secs');
+      if (s === 59)                         triggerFlip('mins');
+      if (s === 59 && m === 59)             triggerFlip('hrs');
+      if (s === 59 && m === 59 && h === 23) triggerFlip('days');
+      prevSecs = s;
+    }
+  }
+
+  tick();
+  setInterval(tick, 500);
+
+  /* ---- Hero images staggered entrance ---- */
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.hero-img-wrapper').forEach((el, i) => {
+      el.style.opacity    = '0';
+      el.style.transform  = 'translateY(40px)';
+      el.style.transition = `opacity 0.9s ease ${0.5 + i * 0.18}s, transform 0.9s cubic-bezier(.16,1,.3,1) ${0.5 + i * 0.18}s`;
+      setTimeout(() => {
+        el.style.opacity  = '1';
+        el.style.transform = '';
+      }, 80);
+    });
+  });
+</script>
+</body>
+</html>
